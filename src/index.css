@@ -1,0 +1,34 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-bg text-ink antialiased;font-family:Inter,system-ui,sans-serif}
+.card{@apply bg-white rounded-2xl border border-line shadow-sm}
+.inp{@apply w-full rounded-xl border border-line px-3.5 py-2.5 bg-white text-ink placeholder:text-muted/60 outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10}
+.bg-saas-hero{background-image:radial-gradient(circle at 85% 15%, rgba(105,65,198,0.10), transparent 45%), radial-gradient(circle at 10% 80%, rgba(22,163,106,0.06), transparent 40%);}
+
+@keyframes agent-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes agent-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes brain-glow { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@keyframes particle-float { 0%, 100% { transform: translateY(0); opacity: 0.35; } 50% { transform: translateY(-5px); opacity: 1; } }
+@keyframes gear-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes hand-wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
+@keyframes lens-sweep { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(3px, -2px) rotate(8deg); } }
+@keyframes scan-beam { 0%, 100% { opacity: 0.2; transform: translateY(-2px); } 50% { opacity: 0.85; transform: translateY(3px); } }
+@keyframes status-pulse { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.25); opacity: 0.35; } }
+@keyframes flow-dot { 0% { offset-distance: 0%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+
+.anim-float { animation: agent-float 3.4s ease-in-out infinite; }
+.anim-blink { transform-box: fill-box; transform-origin: center; animation: agent-blink 4.5s ease-in-out infinite; }
+.anim-brain { animation: brain-glow 2.4s ease-in-out infinite; }
+.anim-particle { animation: particle-float 2.6s ease-in-out infinite; }
+.anim-gear { transform-box: fill-box; transform-origin: center; animation: gear-spin 6s linear infinite; }
+.anim-gear-fast { transform-box: fill-box; transform-origin: center; animation: gear-spin 1.8s linear infinite; }
+.anim-hand { transform-box: fill-box; transform-origin: 48px 40px; animation: hand-wave 2.6s ease-in-out infinite; }
+.anim-hand-fast { transform-box: fill-box; transform-origin: 48px 40px; animation: hand-wave 0.9s ease-in-out infinite; }
+.anim-lens { transform-box: fill-box; transform-origin: center; animation: lens-sweep 3s ease-in-out infinite; }
+.anim-scan { animation: scan-beam 2.2s ease-in-out infinite; }
+.anim-pulse-dot { transform-box: fill-box; transform-origin: center; animation: status-pulse 2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float, .anim-blink, .anim-brain, .anim-particle, .anim-gear, .anim-gear-fast, .anim-hand, .anim-hand-fast, .anim-lens, .anim-scan, .anim-pulse-dot {
+    animation: none !important;
+  }
+}
