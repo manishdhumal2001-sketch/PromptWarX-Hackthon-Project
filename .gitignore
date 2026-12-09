@@ -1,6 +1,10 @@
+<<<<<<< HEAD
 node_modules/
 dist/
 .env
 .firebase/
 functions/lib/
 functions/node_modules/
+=======
+/agent-trio (2).zip
+>>>>>>> bebd148e7b8ba60037ea4d40f8fdc65ffcf71cf7
