@@ -1,6 +1,0 @@
-node_modules/
-dist/
-.env
-.firebase/
-functions/lib/
-functions/node_modules/
