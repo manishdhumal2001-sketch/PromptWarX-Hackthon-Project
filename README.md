@@ -1,6 +1,7 @@
 # The Agent Trio – AI Event Planner
 
-**Three AI agents. One perfect plan.**  
+**Three AI agents. One perfect plan.**
+
 A multi-agent AI SaaS web application that plans, schedules, budgets, and critically audits events using a structured three-agent collaboration loop.
 
 **Live Deployment:** https://agent-trio-1.web.app
@@ -10,6 +11,7 @@ A multi-agent AI SaaS web application that plans, schedules, budgets, and critic
 ## 1. Problem Statement
 
 Planning an event—whether a college fest, workshop, conference, or wedding—requires coordinating multiple interdependent tasks:
+
 - Breaking high-level event goals into concrete, categorized action items.
 - Creating a realistic time-slotted schedule and allocating a budget that **never exceeds** the available funds.
 - Identifying hidden risks (weather, timing conflicts, venue capacity, safety, and budget overruns) before execution.
@@ -21,6 +23,7 @@ Single-prompt AI responses often miss constraints, exceed budgets, or skip criti
 ## 2. Proposed Solution
 
 **The Agent Trio** solves this with an automated **three-agent collaboration workflow** where each agent has independent instructions, structured JSON output, and an iterative revision loop:
+
 1. **Mastermind (Purple)** – Strategist that breaks the event into phases and 8–14 concrete tasks.
 2. **Workhorse (Green)** – Builder that turns the breakdown into a time-slotted schedule, category-wise budget split, and actionable checklist.
 3. **Devil's Advocate (Orange)** – Independent reviewer that audits the plan for budget overruns, scheduling conflicts, capacity issues, and risks—sending structured feedback back to the responsible agent for revision (up to `MAX_REVISIONS = 2`) before final approval.
@@ -60,26 +63,27 @@ Single-prompt AI responses often miss constraints, exceed budgets, or skip criti
 
 ## 5. Application Architecture & How the Site Was Created
 
-The application was built as a modular client-side React + TypeScript SPA backed by Firebase Spark-plan services:
+The application was built as a modular client-side React + TypeScript SPA backed by Firebase Spark-plan services.
 
 ```text
 agent-trio/
-├── firestore.rules               # Per-user read/create/update(checklist, saved)/delete rules
-├── firebase.json                 # Hosting (dist/) & Firestore configuration
-├── tailwind.config.js            # Light SaaS theme tokens (#6941C6, #F8F8FC, #16A36A, #EAA23B)
-├── vite.config.ts                # Vite build + manualChunks splitting (firebase, charts, motion)
+├── firestore.rules
+├── firebase.json
+├── tailwind.config.js
+├── vite.config.ts
 └── src/
-    ├── firebase.ts               # Firebase app, Auth, and Firestore initialization
-    ├── agents.ts                 # Multi-agent orchestration, Gemini API calls, budget clamping, revision loop
-    ├── ControlCenter.tsx         # Agent Control Center page (cards, JSON outputs, Activity Timeline)
-    ├── App.tsx                   # App shell, Auth, Form, Event Plan Dashboard, Saved Plans, History, About
-    ├── index.css                 # Tailwind base styles + SVG/CSS keyframes & reduced-motion rules
+    ├── firebase.ts
+    ├── agents.ts
+    ├── ControlCenter.tsx
+    ├── App.tsx
+    ├── index.css
     └── components/
-        ├── AgentLogo.tsx         # Reusable animated SVG characters (Mastermind, Workhorse, Devil's Advocate)
-        └── AgentWorkflow.tsx     # Animated pipeline connectors, feedback indicator, and click detail card
+        ├── AgentLogo.tsx
+        └── AgentWorkflow.tsx
 ```
 
 ### How It Works
+
 1. **User Input**: On **Home**, the user enters `Event Type`, `Event Date`, optional `Time Slot`, `Total Budget (₹)`, `Number of Guests`, and optional `Venue / Theme / Notes`.
 2. **Orchestration (`src/agents.ts`)**:
    - **Mastermind** generates `{ phases, tasks }`.
@@ -91,30 +95,23 @@ agent-trio/
 
 ## 6. Key Prompts Used During Development
 
-PROJECT NAME: THE AGENT TRIO
-TAGLINE: Three AI Agents. One Perfect Plan.
+**PROJECT NAME:** THE AGENT TRIO  
+**TAGLINE:** Three AI Agents. One Perfect Plan.
 
-PROJECT TYPE:
+**PROJECT TYPE:**  
 Full-stack AI-powered Event Planner Web Application.
 
-OBJECTIVE:
-Build a complete, functional, responsive AI Event Planner
-web application powered by three collaborating AI agents.
+**OBJECTIVE:**  
+Build a complete, functional, responsive AI Event Planner web application powered by three collaborating AI agents.
 
-The application should help users plan college festivals,
-workshops, birthday parties, conferences, and other events.
+The application should help users plan college festivals, workshops, birthday parties, conferences, and other events.
 
-IMPORTANT:
-This must be a working application, not just a UI prototype.
-All buttons, forms, navigation, database operations,
-and AI agent workflows must function correctly.
+**IMPORTANT:**  
+This must be a working application, not just a UI prototype. All buttons, forms, navigation, database operations, and AI agent workflows must function correctly.
 
+### Technology Requirements
 
-==================================================
-1. TECHNOLOGY STACK
-==================================================
-
-FRONTEND:
+**FRONTEND:**
 - React.js
 - TypeScript
 - Vite
@@ -123,33 +120,29 @@ FRONTEND:
 - Recharts for charts
 - Framer Motion for subtle animations
 
-BACKEND:
+**BACKEND:**
 - Firebase Authentication
 - Cloud Firestore
 - Firebase Cloud Functions
 - Firebase App Check
 - Firebase Hosting
 
-AI INTEGRATION:
+**AI INTEGRATION:**
 - Use an LLM API through secure server-side functions.
 - Keep AI API keys in Firebase Secret Manager.
 - Never expose API keys in frontend code.
 - Make the AI provider configurable.
 
-All three agents must work through a coordinated
-backend workflow.
+All three agents must work through a coordinated backend workflow.
 
-
-==================================================
-2. UI/UX DESIGN
-==================================================
+### UI/UX Design
 
 Design a beautiful, minimal, professional dashboard.
 
-DESIGN REFERENCE:
+**DESIGN REFERENCE:**  
 Use a clean, light-themed interface.
 
-COLOR PALETTE:
+**COLOR PALETTE:**
 - Primary: Soft Purple (#6541C8)
 - Background: #F8F7FC
 - Cards: #FFFFFF
@@ -158,55 +151,72 @@ COLOR PALETTE:
 - Information: #3985E8
 - Text: #191735
 
-DESIGN PRINCIPLES:
+**DESIGN PRINCIPLES:**
 - Minimal
 
 ### Agent System Prompts (`src/agents.ts`)
-- **Mastermind**: *"You are Mastermind, an event planning strategist. Break the event into 8-14 concrete tasks grouped by category and outline the day's phases."*
-- **Workhorse**: *"You are Workhorse. Turn the plan into a final deliverable. The total allocated budget amount MUST NOT exceed the user's available budget."*
-- **Devil's Advocate**: *"You are Devil's Advocate, an independent reviewer and risk analyst. Review the entire event plan for budget overruns, scheduling conflicts, venue capacity, missing tasks, unrealistic estimates, and risks."*
+
+- **Mastermind**: "You are Mastermind, an event planning strategist. Break the event into 8-14 concrete tasks grouped by category and outline the day's phases."
+- **Workhorse**: "You are Workhorse. Turn the plan into a final deliverable. The total allocated budget amount MUST NOT exceed the user's available budget."
+- **Devil's Advocate**: "You are Devil's Advocate, an independent reviewer and risk analyst. Review the entire event plan for budget overruns, scheduling conflicts, venue capacity, missing tasks, unrealistic estimates, and risks."
 
 ### Key Build & Redesign Prompts
-- **Multi-Agent Collaboration & Control Center**: Implementing the iterative validation/feedback loop with a maximum revision limit, strict budget cap, and the **Agent Control Center** with live statuses and timeline.
+
+- **Multi-Agent Collaboration & Control Center**: Implementing the iterative validation/feedback loop with a maximum revision limit, strict budget cap, and the Agent Control Center with live statuses and timeline.
 - **Animated AI Agent Logos**: Designing reusable `AgentLogo` and `AgentWorkflow` components with idle, active, completed, and feedback animations tied to live agent execution states.
-- **Frontend SaaS Redesign**: Upgrading the UI to a light SaaS dashboard with collapsible sidebar, mobile drawer, top search bar, CSV/PDF export, **Saved Plans** bookmarking, and **History** log while keeping all Firebase backend logic intact.
+- **Frontend SaaS Redesign**: Upgrading the UI to a light SaaS dashboard with collapsible sidebar, mobile drawer, top search bar, CSV/PDF export, Saved Plans bookmarking, and History log while keeping all Firebase backend logic intact.
 
 ---
 
 ## 7. Setup and Installation
 
 ### Prerequisites
+
 - Node.js 18+ and npm
 - A Firebase project (Spark free plan) with **Authentication** (Anonymous + Google), **Cloud Firestore**, and **Hosting** enabled
 - A Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
 
 ### Steps
-1. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-2. **Configure environment variables**:
-   Copy `.env.example` to `.env` and fill in your Firebase web config and Gemini API key:
-   ```env
-   VITE_FB_API_KEY=your_firebase_api_key
-   VITE_FB_AUTH_DOMAIN=your-project.firebaseapp.com
-   VITE_FB_PROJECT_ID=your-project-id
-   VITE_FB_APP_ID=your_firebase_app_id
-   VITE_RECAPTCHA_KEY=
-   VITE_GEMINI_API_KEY=your_gemini_api_key
-   ```
-3. **Run locally**:
-   ```bash
-   npm run dev
-   ```
-4. **Build and deploy to Firebase**:
-   ```bash
-   npm run build
-   firebase deploy --only firestore:rules,hosting
-   ```
+
+**1. Install dependencies:**
+
+```bash
+npm install
+```
+
+**2. Configure environment variables:**
+
+Copy `.env.example` to `.env` and fill in your Firebase web config and Gemini API key:
+
+```env
+VITE_FB_API_KEY=your_firebase_api_key
+VITE_FB_AUTH_DOMAIN=your-project.firebaseapp.com
+VITE_FB_PROJECT_ID=your-project-id
+VITE_FB_APP_ID=your_firebase_app_id
+VITE_RECAPTCHA_KEY=
+VITE_GEMINI_API_KEY=your_gemini_api_key
+```
+
+**3. Run locally:**
+
+```bash
+npm run dev
+```
+
+**4. Build and deploy to Firebase:**
+
+```bash
+npm run build
+firebase deploy --only firestore:rules,hosting
+```
 
 ---
 
 ## 8. Deployment URL
 
-- **Production Site**: https://agent-trio-1.web.app
+- **Production Site:** https://agent-trio-1.web.app
+
+---
+
+**Project:** The Agent Trio – AI Event Planner  
+**Tagline:** Three AI Agents. One Perfect Plan.
